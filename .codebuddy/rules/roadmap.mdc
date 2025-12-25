@@ -1,0 +1,43 @@
+---
+description: SmartDrag 分步开发计划与里程碑。
+alwaysApply: true
+enabled: true
+updatedAt: 2025-12-25T11:05:00.000Z
+---
+
+# SmartDrag 实施蓝图
+
+## 阶段一：基础设施构建 (Project Zero)
+- [x] 初始化 `manifest.json`，配置 MV3 基础权限。
+- [x] 创建 `background.js` (Service Worker) 与 `content.js` 空文件。
+- [x] 准备基础图标集 (16/48/128)。
+
+## 阶段二：核心交互实现 (The Core)
+- [x] **Content Script 逻辑**：
+    - [x] 监听 `mousedown` 记录初始位置与选中文本。
+    - [x] 监听 `mouseup` 计算位移并判定是否触发。
+    - [x] 实现搜索引擎 URL 模板化。
+- [x] **通信机制**：
+    - [x] Content Script 向 Service Worker 发送搜索文本。
+    - [x] Service Worker 执行 `chrome.tabs.create`。
+
+## 阶段三：克制与优化 (Refinement)
+- [x] **无效拖拽过滤**：
+    - [x] 设定 20px 阈值，排除微小抖动。
+    - [x] 排除 `input`, `textarea`, `[contenteditable]` 元素。
+- [ ] **原生融合**：
+    - [ ] 优化拖拽过程中的视觉反馈（极致轻量的 CSS）。
+    - [ ] 确保不产生任何滚动条或布局跳动。
+
+## 阶段四：性能与发布准备 (Final Sprint)
+- [ ] **代码审计**：
+    - [ ] 彻底移除 `console.log`。
+    - [ ] 检查是否存在内存泄漏或不必要的事件监听。
+- [ ] **合规性检查**：
+    - [ ] 运行 `lint` / `tsc` 检查。
+    - [ ] 验证在不同网站（如 GitHub, 知乎, 百度）的兼容性。
+
+## 阶段五：扩展展望 (Future)
+- [ ] 支持自定义搜索引擎。
+- [ ] 支持图片/链接的拖拽处理。
+- [ ] 增加方向识别逻辑。

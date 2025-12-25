@@ -1,0 +1,34 @@
+---
+description: SmartDrag 开发规范与技术原则。
+alwaysApply: true
+enabled: true
+updatedAt: 2025-12-25T11:00:00.000Z
+---
+
+# SmartDrag 开发规范
+
+## 核心原则
+- **性能巅峰**：禁止引入任何第三方框架（如 React, Vue），必须使用原生 JavaScript (Vanilla JS)。
+- **无感化**：禁止主动弹出 UI 界面，交互必须顺滑、克制。
+- **MV3 驱动**：严格遵循 Chrome Manifest V3 标准，利用 Service Worker 进行异步任务。
+
+## 技术实现指南
+
+### 1. 拖拽交互逻辑 (Content Script)
+- **触发阈值**：位移距离必须大于 `20px` 才能识别为“拖拽意图”，避免与普通点击冲突。
+- **状态管理**：Content Script 应保持无状态，仅负责捕获选中文本及坐标。
+- **环境隔离**：确保脚本不会干扰原网页的事件冒泡，优先使用 `capture` 阶段或谨慎处理 `stopImmediatePropagation`。
+
+### 2. 后台处理 (Service Worker)
+- **短生存周期**：后台逻辑必须在 Service Worker 中实现，利用其自动休眠特性降低内存占用。
+- **消息通信**：使用 `chrome.runtime.sendMessage` 和 `onMessage` 进行轻量级数据交换。
+
+### 3. 代码风格
+- **极致精简**：始终移除无用代码，压缩逻辑链路。
+- **零依赖**：禁止在 `package.json` 中添加运行时的第三方依赖。
+- **原生 API**：优先使用 Web 标准 API（如 `window.getSelection()`, `fetch` 等）。
+
+## 禁令
+- 禁止在生产环境中保留 `console.log`。
+- 禁止修改原网页的 DOM 结构（除非是必要的交互反馈层，且必须在结束后立即销毁）。
+- 禁止未通过用户触发就进行后台网络请求。
